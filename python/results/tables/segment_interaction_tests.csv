@@ -1,0 +1,5 @@
+Segment Type,Likelihood Ratio Chi-square,Degrees of Freedom,P-value,Holm Adjusted P-value,Significant After Correction
+country,4.91673918091692,7,0.6701233229466783,1.0,False
+device_type,2.19719745547809,2,0.33333785367367164,1.0,False
+acquisition_channel,5.364574692252063,5,0.37302431681395576,1.0,False
+company_size,5.583510115311583,3,0.13372823710035914,0.5349129484014365,False

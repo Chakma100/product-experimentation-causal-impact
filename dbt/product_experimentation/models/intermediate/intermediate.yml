@@ -1,0 +1,133 @@
+
+version: 2
+
+models:
+
+  - name: int_user_activity
+    description: "User-level activity summary combining profile information, product events, and session activity to measure overall product engagement."
+    columns:
+      - name: user_id
+        description: "Unique identifier for each user."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_events
+        description: "Total number of product events performed by the user."
+
+      - name: unique_event_types
+        description: "Number of distinct event types performed by the user."
+
+      - name: last_event_timestamp
+        description: "Timestamp of the user's most recent recorded product event."
+
+      - name: total_sessions
+        description: "Total number of sessions recorded for the user."
+
+      - name: total_session_minutes
+        description: "Total session duration in minutes across the user's recorded sessions."
+
+      - name: avg_session_duration
+        description: "Average session duration in minutes for the user."
+
+
+  - name: int_experiment_metrics
+    description: "Experiment-level summary of Control and Treatment group performance, including activation, onboarding, feature adoption, engagement, and retention metrics."
+    columns:
+      - name: experiment_id
+        description: "Unique identifier of the experiment."
+        data_tests:
+          - not_null
+
+      - name: experiment_group
+        description: "Experiment group represented by the record, either Control or Treatment."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Control', 'Treatment']
+
+      - name: total_users
+        description: "Total number of users assigned to the experiment group."
+
+      - name: eligible_users
+        description: "Number of users eligible for the experiment."
+
+      - name: activated_users
+        description: "Number of users who activated within the experiment outcome window."
+
+      - name: onboarding_completed_users
+        description: "Number of users who completed onboarding."
+
+      - name: feature_adopted_users
+        description: "Number of users marked as feature adopters in the experiment outcomes."
+
+      - name: engaged_users
+        description: "Number of users classified as engaged."
+
+      - name: retained_d7_users
+        description: "Number of users retained at day seven."
+
+      - name: retained_d30_users
+        description: "Number of users retained at day thirty."
+
+      - name: activation_rate
+        description: "Proportion of eligible users who activated."
+
+      - name: feature_adoption_rate
+        description: "Proportion of eligible users marked as feature adopters."
+
+      - name: d7_retention_rate
+        description: "Proportion of eligible users retained at day seven."
+
+      - name: d30_retention_rate
+        description: "Proportion of eligible users retained at day thirty."
+
+
+  - name: int_user_retention
+    description: "User-level experiment retention data used to evaluate day-seven and day-thirty retention while accounting for outcome-window completeness."
+    columns:
+      - name: user_id
+        description: "Identifier of the user whose retention is being measured."
+        data_tests:
+          - not_null
+
+      - name: experiment_id
+        description: "Identifier of the experiment associated with the user."
+        data_tests:
+          - not_null
+
+      - name: valid_retained_d7
+        description: "Day-seven retention result, set to null when the outcome observation window is incomplete."
+
+      - name: valid_retained_d30
+        description: "Day-thirty retention result, set to null when the outcome observation window is incomplete."
+
+
+  - name: int_feature_adoption
+    description: "User-level feature usage summary showing usage frequency, usage records, session duration, and first and last usage dates."
+    columns:
+      - name: user_id
+        description: "Identifier of the user who used the feature."
+        data_tests:
+          - not_null
+
+      - name: feature_name
+        description: "Name of the product feature used by the user."
+        data_tests:
+          - not_null
+
+      - name: total_usage_count
+        description: "Total number of recorded uses of the feature by the user."
+
+      - name: usage_records
+        description: "Number of feature usage records for the user."
+
+      - name: total_session_minutes
+        description: "Total session duration in minutes associated with the feature usage."
+
+      - name: first_usage_date
+        description: "Date when the user first recorded usage of the feature."
+
+      - name: last_usage_date
+        description: "Date when the user most recently recorded usage of the feature."

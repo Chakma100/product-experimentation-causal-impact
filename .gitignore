@@ -1,0 +1,18 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# dbt generated files
+**/target/
+**/logs/
+**/dbt_packages/
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key

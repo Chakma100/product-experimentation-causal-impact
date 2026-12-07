@@ -1,0 +1,212 @@
+
+version: 2
+
+models:
+
+  - name: stg_users
+    description: "Cleaned user profile data containing signup information, demographics, company details, and acquisition channels."
+    columns:
+      - name: user_id
+        description: "Unique identifier for each user."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: signup_date
+        description: "Date when the user registered for the product."
+
+      - name: country
+        description: "Country associated with the user."
+
+      - name: acquisition_channel
+        description: "Marketing or acquisition channel through which the user joined."
+
+      - name: device_type
+        description: "Device type used by the user."
+
+      - name: company_size
+        description: "Size category of the user's company."
+
+      - name: industry
+        description: "Industry category associated with the user's company."
+
+
+  - name: stg_product_events
+    description: "Cleaned product event data used to analyze user behavior, feature interactions, and product engagement."
+    columns:
+      - name: event_id
+        description: "Unique identifier for each product event."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: "Identifier of the user who performed the event."
+        data_tests:
+          - not_null
+
+      - name: event_name
+        description: "Name of the product event performed by the user."
+
+      - name: event_timestamp
+        description: "Timestamp when the product event occurred."
+
+      - name: platform
+        description: "Platform on which the event occurred."
+
+
+  - name: stg_experiment_assignments
+    description: "Cleaned experiment assignment data identifying users, experiment groups, assignment times, and eligibility."
+    columns:
+      - name: experiment_id
+        description: "Unique identifier of the experiment."
+        data_tests:
+          - not_null
+
+      - name: user_id
+        description: "Identifier of the user assigned to the experiment."
+        data_tests:
+          - not_null
+
+      - name: experiment_group
+        description: "Experiment group assigned to the user, such as Control or Treatment."
+
+      - name: assignment_timestamp
+        description: "Timestamp when the user was assigned to the experiment."
+
+      - name: is_eligible
+        description: "Indicates whether the user meets the experiment eligibility criteria."
+
+
+  - name: stg_experiment_outcomes
+    description: "Cleaned experiment outcome data containing activation, onboarding, feature adoption, engagement, and retention indicators."
+    columns:
+      - name: experiment_id
+        description: "Unique identifier of the experiment."
+        data_tests:
+          - not_null
+
+      - name: user_id
+        description: "Identifier of the user whose experiment outcome is recorded."
+        data_tests:
+          - not_null
+
+      - name: experiment_group
+        description: "Experiment group associated with the recorded outcome."
+
+      - name: is_activated_7d
+        description: "Indicates whether the user activated within seven days."
+
+      - name: onboarding_completed
+        description: "Indicates whether the user completed the onboarding process."
+
+      - name: feature_adopted_7d
+        description: "Indicates whether the user adopted a feature within seven days."
+
+      - name: engaged_7d
+        description: "Indicates whether the user was engaged within seven days."
+
+      - name: retained_d7
+        description: "Indicates whether the user returned on day seven."
+
+      - name: retained_d30
+        description: "Indicates whether the user returned on day thirty."
+
+      - name: outcome_date
+        description: "Date associated with the recorded experiment outcome."
+
+      - name: outcome_window_complete
+        description: "Indicates whether the required experiment outcome observation window is complete."
+
+
+  - name: stg_subscriptions
+    description: "Cleaned subscription data containing plan information, subscription status, dates, and monthly pricing."
+    columns:
+      - name: subscription_id
+        description: "Unique identifier for each subscription."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: "Identifier of the user associated with the subscription."
+        data_tests:
+          - not_null
+
+      - name: plan_type
+        description: "Subscription plan selected by the user."
+
+      - name: subscription_status
+        description: "Current status of the subscription."
+
+      - name: start_date
+        description: "Date when the subscription started."
+
+      - name: end_date
+        description: "Date when the subscription ended, if applicable."
+
+      - name: monthly_price
+        description: "Monthly subscription price."
+
+
+  - name: stg_sessions
+    description: "Cleaned user session data used to analyze session activity, duration, and engagement."
+    columns:
+      - name: session_id
+        description: "Unique identifier for each user session."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: "Identifier of the user who generated the session."
+        data_tests:
+          - not_null
+
+      - name: session_start
+        description: "Timestamp when the session started."
+
+      - name: session_end
+        description: "Timestamp when the session ended."
+
+      - name: session_duration_minutes
+        description: "Duration of the session in minutes."
+
+      - name: platform
+        description: "Platform used during the session."
+
+      - name: events_count
+        description: "Number of product events recorded during the session."
+
+      - name: session_date
+        description: "Calendar date associated with the session."
+
+
+  - name: stg_feature_usage
+    description: "Cleaned feature usage records used to analyze feature adoption, usage frequency, and user interaction."
+    columns:
+      - name: usage_id
+        description: "Unique identifier for each feature usage record."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: "Identifier of the user who used the feature."
+        data_tests:
+          - not_null
+
+      - name: feature_name
+        description: "Name of the product feature used."
+
+      - name: usage_date
+        description: "Date when the feature was used."
+
+      - name: usage_count
+        description: "Number of recorded uses of the feature."
+
+      - name: session_duration_minutes
+        description: "Session duration in minutes associated with the feature usage record."
+
+      - name: platform
+        description: "Platform on which the feature was used."

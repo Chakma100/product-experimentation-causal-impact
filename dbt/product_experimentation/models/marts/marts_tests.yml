@@ -1,0 +1,101 @@
+version: 2
+
+models:
+
+  - name: mart_ab_test_results
+    description: >
+      Provides an overall comparison of Control and Treatment groups
+      for the A/B experiment. Includes activation, feature adoption,
+      and retention rates with absolute and relative lift calculations.
+    columns:
+      - name: experiment_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: mart_experiment_performance
+    description: >
+      Summarizes experiment performance by experiment group, including
+      eligible users, activation, onboarding, feature adoption,
+      engagement, and retention metrics.
+    columns:
+      - name: experiment_id
+        data_tests:
+          - not_null
+
+      - name: experiment_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Control', 'Treatment']
+
+  - name: mart_activation_metrics
+    description: >
+      Measures user activation and onboarding performance for each
+      experiment group. Includes activation rates, onboarding
+      completion rates, and combined activation and onboarding metrics.
+    columns:
+      - name: experiment_id
+        data_tests:
+          - not_null
+
+      - name: experiment_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Control', 'Treatment']
+
+  - name: mart_retention_metrics
+    description: >
+      Tracks user retention performance by experiment group,
+      including Day 7 and Day 30 retained users and retention rates.
+    columns:
+      - name: experiment_id
+        data_tests:
+          - not_null
+
+      - name: experiment_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Control', 'Treatment']
+
+  - name: mart_feature_adoption
+    description: >
+      Analyzes product feature usage by experiment group and feature.
+      Provides usage-based feature adoption metrics to understand
+      which product features users are adopting.
+    columns:
+      - name: experiment_id
+        data_tests:
+          - not_null
+
+      - name: experiment_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Control', 'Treatment']
+
+      - name: feature_name
+        data_tests:
+          - not_null
+
+  - name: mart_user_engagement
+    description: >
+      Measures user engagement by experiment group using engagement
+      rates, event activity, session counts, and session duration metrics.
+    columns:
+      - name: experiment_id
+        data_tests:
+          - not_null
+
+      - name: experiment_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Control', 'Treatment']

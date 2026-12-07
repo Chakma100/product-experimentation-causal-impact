@@ -1,0 +1,8 @@
+dataset_name,total_rows,total_columns,file_size_kb
+users.csv,10000,7,702.34
+product_events.csv,80000,5,4468.14
+experiment_assignments.csv,10000,5,488.35
+experiment_outcomes.csv,10000,11,730.17
+subscriptions.csv,10000,7,505.63
+sessions.csv,30000,8,2354.26
+feature_usage.csv,20000,7,1056.34

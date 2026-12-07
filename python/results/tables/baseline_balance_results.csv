@@ -1,0 +1,6 @@
+Characteristic,Chi-square Statistic,Degrees of Freedom,P-value,Significant Imbalance
+country,9.798880442859705,7,0.20026010892747353,False
+acquisition_channel,4.669755176666833,5,0.4574968299884571,False
+device_type,2.728972777660205,2,0.25551187604586456,False
+company_size,2.089150230426842,3,0.5541108623250395,False
+industry,10.437091801295054,6,0.10741129298135053,False

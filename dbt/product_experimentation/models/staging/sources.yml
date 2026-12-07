@@ -1,0 +1,34 @@
+
+version: 2
+
+sources:
+  - name: product_raw
+    database: product-experimentation-nabin
+    schema: product_raw
+
+    description: |
+      Raw product analytics datasets stored in Google BigQuery.
+      These datasets support user behavior analysis, product engagement,
+      A/B testing, feature adoption, retention, and causal impact analysis.
+
+    tables:
+      - name: users_raw
+        description: "User profile data used for customer segmentation and user-level analysis."
+
+      - name: product_events_raw
+        description: "Product interaction events used to analyze user behavior, engagement, and conversion funnels."
+
+      - name: experiment_assignments_raw
+        description: "Experiment group assignments used to define control and treatment populations for A/B testing."
+
+      - name: experiment_outcomes_raw
+        description: "Experiment outcome data used to measure performance differences between control and treatment groups."
+
+      - name: subscriptions_raw
+        description: "Subscription records used to analyze conversions, recurring revenue, and customer retention."
+
+      - name: sessions_raw
+        description: "User session data used to measure session frequency, duration, and engagement."
+
+      - name: feature_usage_raw
+        description: "Feature interaction data used to measure feature adoption, usage frequency, and engagement."

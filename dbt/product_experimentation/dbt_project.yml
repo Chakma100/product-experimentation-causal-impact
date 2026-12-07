@@ -1,0 +1,31 @@
+name: 'product_experimentation'
+version: '1.0.0'
+config-version: 2
+
+profile: 'product_experimentation'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  product_experimentation:
+
+    staging:
+      +materialized: view
+      +schema: product_staging
+
+    intermediate:
+      +materialized: view
+      +schema: product_staging
+
+    marts:
+      +materialized: table
+      +schema: product_analytics
